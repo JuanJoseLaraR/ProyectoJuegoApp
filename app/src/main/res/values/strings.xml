@@ -1,0 +1,4 @@
+<!-- Textos compartidos, como el nombre de la aplicación. -->
+<resources>
+    <string name="app_name">ProyectoJuego</string>
+</resources>

@@ -1,0 +1,19 @@
+C:\Users\lalog\AndroidStudioProjects\ProyectoJuego\app\src\main\java\com\actividad\proyectojuego\InterfazActivity.java:54: error: package R does not exist
+            }else if(v instanceof TextView&&v.getTag(R.id.color_propio)==null){
+                                                      ^
+C:\Users\lalog\AndroidStudioProjects\ProyectoJuego\app\src\main\java\com\actividad\proyectojuego\GloboDialogo.java:40: error: package R does not exist
+        nombre.setTag(R.id.color_propio,true); contenido.setTag(R.id.color_propio,true);
+                       ^
+C:\Users\lalog\AndroidStudioProjects\ProyectoJuego\app\src\main\java\com\actividad\proyectojuego\GloboDialogo.java:40: error: package R does not exist
+        nombre.setTag(R.id.color_propio,true); contenido.setTag(R.id.color_propio,true);
+                                                                 ^
+C:\Users\lalog\AndroidStudioProjects\ProyectoJuego\app\src\main\java\com\actividad\proyectojuego\NotificacionesJuego.java:100: error: package R does not exist
+            .setSmallIcon(R.drawable.ic_notificacion)
+                           ^
+C:\Users\lalog\AndroidStudioProjects\ProyectoJuego\app\src\main\java\com\actividad\proyectojuego\NotificacionesJuego.java:100: error: cannot access CustomVersionedParcelable
+            .setSmallIcon(R.drawable.ic_notificacion)
+            ^
+  class file for androidx.versionedparcelable.CustomVersionedParcelable not found
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+5 errors

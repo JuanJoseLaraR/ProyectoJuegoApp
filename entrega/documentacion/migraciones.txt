@@ -1,0 +1,1 @@
+OK: migraciones v5-v16; zonas, partidas y cuentas aisladas; regalo unico y rollback.

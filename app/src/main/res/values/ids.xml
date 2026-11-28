@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Identificadores usados como etiquetas en las vistas creadas desde Java. -->
+<resources>
+    <!-- Marca los textos que conservan su propio color y no se repintan con el estilo general. -->
+    <item name="color_propio" type="id" />
+</resources>

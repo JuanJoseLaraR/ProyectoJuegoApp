@@ -1,0 +1,15 @@
+<!-- Define los colores y el estilo general de los controles. -->
+<resources>
+    <style name="Base.Theme.ProyectoJuego" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#68428B</item>
+        <item name="colorSecondary">#D96116</item>
+        <item name="colorSurface">#FFF4D8</item>
+        <item name="colorOnSurface">#302439</item>
+        <item name="android:windowBackground">#FFF4D8</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">#68428B</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+    <style name="Theme.ProyectoJuego" parent="Base.Theme.ProyectoJuego" />
+</resources>

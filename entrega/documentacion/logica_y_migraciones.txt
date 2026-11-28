@@ -1,0 +1,12 @@
+JUnit version 4.13.2
+............................................................................................................................................................................................
+Time: 0.912
+
+OK (188 tests)
+
+&: 
+Line |
+  12 |      & "$PSScriptRoot\verify_save_slots.ps1"
+     |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | The term '\verify_save_slots.ps1' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.

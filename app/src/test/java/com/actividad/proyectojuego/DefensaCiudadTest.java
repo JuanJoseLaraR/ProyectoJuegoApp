@@ -1,0 +1,23 @@
+package com.actividad.proyectojuego;
+
+// Pruebas que revisan defensa ciudad.
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class DefensaCiudadTest {
+    private Partida partida(){Partida p=new Partida(1000);EntregaInventos.aplicar(p);p.monedas=1000;p.personaje.necesidades.energia=100;p.personaje.necesidades.salud=100;return p;}
+    private long terminar(Partida p,long t){while(p.defensa.enCombate()){t+=1000;p.defensa.golpear(p,t);}return t;}
+    @Test public void todasLasManosRespetanOrdenYEmpates(){for(int a=0;a<3;a++)for(int b=0;b<3;b++){Partida p=partida();p.defensa.iniciar(p,1,0,1000);p.defensa.sortear(a,b,1000);assertEquals(a==b?1:(a-b+3)%3==1?2:3,p.defensa.fase);}}
+    @Test public void turnosAlternanYNoSePuedeAdelantar(){Partida p=partida();p.defensa.iniciar(p,1,0,1000);p.defensa.sortear(1,0,1000);assertThrows(IllegalStateException.class,()->p.defensa.golpear(p,1001));p.defensa.golpear(p,2000);assertEquals(76,p.defensa.vidaMonstruo);assertEquals(3,p.defensa.fase);p.defensa.golpear(p,3000);assertEquals(96,p.defensa.vidaRobot);assertEquals(2,p.defensa.fase);}
+    @Test public void victoriaSoloPagaUnaVez(){Partida p=partida();p.defensa.iniciar(p,6,0,1000);p.defensa.sortear(1,0,1000);long fin=terminar(p,1000);assertEquals(4,p.defensa.fase);assertEquals(1120,p.monedas);assertEquals(2,p.inventario.cantidad("placa_dexo"));assertThrows(IllegalStateException.class,()->p.defensa.golpear(p,fin+2000));assertEquals(1120,p.monedas);}
+    @Test public void inventarioLlenoNoImpideVictoria(){Partida p=partida();p.inventario.agregar("placa_dexo",99);p.defensa.iniciar(p,6,0,1000);p.defensa.sortear(1,0,1000);terminar(p,1000);assertEquals(99,p.inventario.cantidad("placa_dexo"));assertEquals(4,p.defensa.fase);}
+    @Test public void derrotaReparaSoloRobotElegidoYConservaExhibicion(){Partida p=partida();String anterior=p.proyectos.guardar();p.defensa.iniciar(p,13,2,1000);p.defensa.sortear(0,1,1000);long fin=terminar(p,1000);assertEquals(5,p.defensa.fase);assertTrue(p.defensa.reparando(13,fin));assertFalse(p.defensa.reparando(5,fin));assertEquals(anterior,p.proyectos.guardar());assertEquals(480000,p.defensa.restante(13,fin));assertFalse(p.defensa.reparando(13,fin+480000));}
+    @Test public void noPuedeCombatirNiMejorarAveriado(){Partida p=partida();p.defensa.iniciar(p,1,2,1000);p.defensa.sortear(0,1,1000);long fin=terminar(p,1000);p.defensa.cerrar();assertThrows(IllegalStateException.class,()->p.defensa.iniciar(p,1,0,fin));assertThrows(IllegalStateException.class,()->p.defensa.mejorar(p,1,true,fin));p.defensa.iniciar(p,5,0,fin);assertEquals(5,p.defensa.robot);}
+    @Test public void mejorasGastanExactamenteMonedasYPiezas(){Partida p=partida();p.inventario.agregar("servo_dexo",2);p.defensa.mejorar(p,5,true,1000);assertEquals(900,p.monedas);assertEquals(0,p.inventario.cantidad("servo_dexo"));assertEquals(37,p.defensa.ataque(5));assertEquals(24,p.defensa.ataque(1));assertEquals(200,p.defensa.coste(5,true));}
+    @Test public void recursosInsuficientesNoGastan(){Partida p=partida();String s=p.defensa.guardar();assertThrows(IllegalStateException.class,()->p.defensa.mejorar(p,5,true,1000));assertEquals(1000,p.monedas);assertEquals(s,p.defensa.guardar());}
+    @Test public void serializacionConservaCombateYReparacion(){Partida p=partida();p.defensa.iniciar(p,13,2,1000);p.defensa.sortear(0,1,1000);terminar(p,1000);DefensaCiudad copia=new DefensaCiudad();copia.restaurar(p.defensa.guardar());assertEquals(p.defensa.guardar(),copia.guardar());assertTrue(copia.reparando(13,10000));p.defensa.cerrar();p.defensa.iniciar(p,5,1,20000);p.defensa.sortear(0,2,20000);copia.restaurar(p.defensa.guardar());assertEquals(2,copia.fase);assertEquals(p.defensa.guardar(),copia.guardar());}
+    @Test public void partidaNuevaNoHeredaDanios(){Partida p=partida();p.defensa.iniciar(p,1,2,1000);p.defensa.sortear(0,1,1000);terminar(p,1000);assertFalse(partida().defensa.reparando(1,1000));}
+    @Test public void noSePuedeCambiarDeRobotDuranteCombate(){Partida p=partida();p.defensa.iniciar(p,5,0,1000);assertThrows(IllegalStateException.class,()->p.defensa.iniciar(p,6,0,1000));assertThrows(IllegalStateException.class,()->p.defensa.cerrar());assertTrue(p.ocupado(1000));}
+    @Test public void relojRedondeaHaciaArriba(){assertEquals("00:01",DefensaCiudad.reloj(1));assertEquals("10:00",DefensaCiudad.reloj(600000));assertEquals("00:00",DefensaCiudad.reloj(0));}
+    @Test public void guardadoInvalidoNoCambiaEstado(){DefensaCiudad d=new DefensaCiudad();String s=d.guardar();assertThrows(IllegalArgumentException.class,()->d.restaurar("1,2,3"));assertEquals(s,d.guardar());}
+}

@@ -1,0 +1,25 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Carpetas locales de Gradle y del verificador
+/.gradle-local
+/.gradle-build-local
+# Respaldos con cuentas locales (no publicar) y archivos pesados de entrega
+/entrega/recuperacion/
+*.apk
+# Herramientas temporales usadas para generar los PDF
+/entrega/documentacion/.deps/
+/entrega/documentacion/.transfer/

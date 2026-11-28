@@ -1,0 +1,17 @@
+package com.actividad.proyectojuego;
+
+// Pruebas que revisan redisenio.
+import org.junit.Test;
+import static org.junit.Assert.*;
+public class RedisenioTest {
+ private static final long AHORA=100000;
+ private Partida mesa(){Partida p=new Partida(AHORA);p.monedas=10000;for(int z:new int[]{0,3}){for(int i=0;i<3;i++){p.personaje.necesidades.energia=100;p.reconstruccion.limpiar(p,z,AHORA);}if(z==0)p.reconstruccion.mejorar(p,0,3,1,AHORA);}p.reconstruccion.visitar(3);p.reconstruccion.mejorar(p,3,2,1,AHORA);p.quimica.instalar(p,AHORA);return p;}
+ @Test public void energiaSeBebeAunqueEsteLleno(){Partida p=new Partida(AHORA);p.personaje.necesidades.alimentacion=100;p.personaje.necesidades.energia=10;p.inventario.agregar("chispa",1);Tienda.usar(p,"chispa",AHORA);assertEquals(65,p.personaje.necesidades.energia,0);assertEquals(0,p.inventario.cantidad("chispa"));assertEquals("chispa",p.comidaActiva);assertTrue(p.ocupado(AHORA));}
+ @Test public void formulaTotalRestauraYNoSeDuplica(){Partida p=new Partida(AHORA);p.inventario.agregar("total",2);Tienda.usar(p,"total",AHORA);for(double n:p.personaje.necesidades.valores())assertEquals(100,n,0);assertThrows(IllegalStateException.class,()->Tienda.usar(p,"total",AHORA));assertEquals(1,p.inventario.cantidad("total"));}
+ @Test public void ingredientesInsuficientesNoSeGastan(){Partida p=mesa();p.inventario.agregar("fruta",2);double energia=p.personaje.necesidades.energia;assertThrows(IllegalStateException.class,()->Bebidas.preparar(p,2,AHORA));assertEquals(2,p.inventario.cantidad("fruta"));assertEquals(energia,p.personaje.necesidades.energia,0);}
+ @Test public void recetaConsumeCantidadesExactas(){Partida p=mesa();for(String id:Bebidas.INGREDIENTES)p.inventario.agregar(id,3);Bebidas.preparar(p,2,AHORA);for(String id:Bebidas.INGREDIENTES)assertEquals(1,p.inventario.cantidad(id));assertEquals(1,p.inventario.cantidad("total"));}
+ @Test public void inventarioLlenoNoConsumeIngredientes(){Partida p=mesa();p.inventario.agregar("chispa",99);p.inventario.agregar("fruta",1);p.inventario.agregar("esencia",1);assertThrows(IllegalStateException.class,()->Bebidas.preparar(p,0,AHORA));assertEquals(1,p.inventario.cantidad("fruta"));}
+ @Test public void decoracionesSeMuevenEntreZonasSinDuplicarse(){Inventario i=new Inventario();i.agregar("poster",1);i.zona(0);i.equipar("poster");i.zona(2);assertNull(i.equipado(Articulo.Lugar.PARED));i.equipar("poster");i.zona(0);assertNull(i.equipado(Articulo.Lugar.PARED));i.zona(2);assertEquals("poster",i.equipado(Articulo.Lugar.PARED));i.retirar(Articulo.Lugar.PARED);assertEquals(1,i.cantidad("poster"));}
+ @Test public void reconstruccionAntiguaConservaMuebles(){StringBuilder s=new StringBuilder("1,0");for(int i=0;i<5;i++)s.append(",0");for(int i=0;i<25;i++)s.append(",1");for(int i=0;i<9;i++)s.append(",0");for(int i=0;i<6;i++)s.append(",-1");Reconstruccion r=new Reconstruccion();r.restaurar(s.toString());assertEquals(1,r.mejora(0,2));assertEquals(0,r.mejora(0,5));Reconstruccion q=new Reconstruccion();q.restaurar(r.guardar());assertEquals(r.guardar(),q.guardar());}
+ @Test public void animacionDistingueTodosLosProductosBebibles(){for(String id:new String[]{"batido","chispa","nutribatido","total"})assertTrue(AnimacionComida.bebida(id));assertFalse(AnimacionComida.bebida("sandwich"));assertEquals(0,AnimacionComida.acercamiento(0),0);assertEquals(1,AnimacionComida.acercamiento(800),0);assertEquals(0,AnimacionComida.acercamiento(3800),0);}
+}

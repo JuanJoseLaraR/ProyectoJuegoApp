@@ -1,0 +1,156 @@
+[
+  {
+    "id": "PF-01",
+    "nombre": "Indicadores y expresión de necesidades bajas",
+    "inicial": "Partida existente en cocina; indicadores muy bajos.",
+    "pasos": "Abrir la cocina y observar los cinco indicadores y a Dexter.",
+    "esperado": "Mostrar valores bajos y una expresión compatible con su estado.",
+    "obtenido": "Se ven comida 5, ánimo 6, energía 0, higiene 4 y salud 0; Dexter aparece decaído.",
+    "imagen": "studio_estructura.png",
+    "leyenda": "Captura realizada durante la revisión en Android Studio.",
+    "estado": "Exitosa para el alcance descrito"
+  },
+  {
+    "id": "PF-02",
+    "nombre": "Inventario de alimentos disponible",
+    "inicial": "Cocina abierta con suministros.",
+    "pasos": "Tocar la mesa para abrir la selección de alimentos.",
+    "esperado": "Mostrar los alimentos disponibles con sus cantidades.",
+    "obtenido": "Se muestran sándwich ×3, batido ×4, chispa ×3, nutribatido ×2 y Fórmula Total ×2.",
+    "imagen": "02_studio_alimentos.png",
+    "leyenda": "Captura de Android Studio; verifica el menú y sus existencias.",
+    "estado": "Exitosa para el alcance descrito"
+  },
+  {
+    "id": "PF-03",
+    "nombre": "Confirmación antes de consumir",
+    "inicial": "Fórmula Total seleccionada; dos unidades disponibles.",
+    "pasos": "Seleccionar Fórmula Total en el menú.",
+    "esperado": "Pedir confirmación y explicar que se consume una unidad.",
+    "obtenido": "Aparece «¿Servir fórmula total?», el efecto y los botones Cancelar/Comer.",
+    "imagen": "03_studio_recuperacion.png",
+    "leyenda": "Diálogo de confirmación observado en Android Studio.",
+    "estado": "Exitosa para el alcance descrito"
+  },
+  {
+    "id": "PF-04",
+    "nombre": "Restauración de necesidades mediante alimento",
+    "inicial": "Cinco indicadores bajos; Fórmula Total disponible.",
+    "pasos": "Confirmar Comer, esperar el fin de la acción y cerrar el menú.",
+    "esperado": "Consumir una unidad y restaurar las cinco necesidades a 100.",
+    "obtenido": "Se observaron los cinco valores en 100 y Fórmula Total ×1 en el menú posterior. No se cobró una compra nueva.",
+    "imagen": "06_studio_comedor.png",
+    "leyenda": "Resultado de recuperación; el menú posterior quedó registrado en estructura_final.png.",
+    "estado": "Exitosa para el alcance descrito"
+  },
+  {
+    "id": "PF-05",
+    "nombre": "Navegación del comedor a la habitación",
+    "inicial": "Dexter despierto, sin acción activa.",
+    "pasos": "Tocar Habitación y confirmar «Sí, ir».",
+    "esperado": "Abrir el dormitorio conservando saldo y espacio.",
+    "obtenido": "Aparece «Mi habitación», espacio 1 y 53202 monedas, con cama, PC, librero y armario.",
+    "imagen": "08_studio_habitacion.png",
+    "leyenda": "Captura real de Android Studio tras la navegación.",
+    "estado": "Exitosa para el alcance descrito"
+  },
+  {
+    "id": "PF-06",
+    "nombre": "Descanso y cambio a pijama",
+    "inicial": "Dormitorio disponible y Dexter despierto.",
+    "pasos": "Tocar la cama y confirmar Dormir; observar el resultado.",
+    "esperado": "Mostrar estado Dormido y personaje en la cama con pijama.",
+    "obtenido": "La captura aportada muestra «Dexter está durmiendo», pijama, cama y energía 100. No mide por sí sola una recuperación adicional porque ya estaba en 100.",
+    "imagen": "image(20261127-224129).png",
+    "leyenda": "Captura aportada por el alumno; confirma estado y representación visual del descanso.",
+    "estado": "Exitosa para el alcance descrito"
+  },
+  {
+    "id": "PF-07",
+    "nombre": "Catálogo de tienda y precios",
+    "inicial": "Tienda de alimentos abierta.",
+    "pasos": "Recorrer los productos y revisar precio, efecto y acciones.",
+    "esperado": "Mostrar cada producto con imagen, precio y opciones de compra/carrito.",
+    "obtenido": "Se ven Batido energético por 14 monedas y Chispa cítrica por 35, con efectos, existencias y botones. Esta captura acredita la presentación del catálogo, no una transacción nueva.",
+    "imagen": "image(20261127-224315).png",
+    "leyenda": "Captura del alumno: tienda y acciones disponibles.",
+    "estado": "Exitosa para el alcance descrito"
+  },
+  {
+    "id": "PF-08",
+    "nombre": "Personalización y estado de mejoras",
+    "inicial": "Dormitorio previamente remodelado.",
+    "pasos": "Abrir Remodelar y consultar objetos del dormitorio.",
+    "esperado": "Mostrar habitación actual y nivel de mejora de cada elemento.",
+    "obtenido": "La habitación aparece decorada; paredes, piso, cama y librero figuran como Avanzado. La captura valida su visualización, no la compra de una mejora durante esta prueba.",
+    "imagen": "image(20261127-224427).png",
+    "leyenda": "Captura del alumno: personalización y mejoras guardadas.",
+    "estado": "Exitosa para el alcance descrito"
+  },
+  {
+    "id": "PF-09",
+    "nombre": "Selección de amenaza y robot",
+    "inicial": "Defensa de la ciudad abierta; Robo Dexo 2000 disponible.",
+    "pasos": "Elegir Garra violeta y Robo Dexo 2000.",
+    "esperado": "Actualizar selección y mostrar atributos del combatiente.",
+    "obtenido": "Se ve Garra violeta seleccionada, Robo Dexo 2000 y sus atributos: vida 150, ataque 30.",
+    "imagen": "image(20261127-224517).png",
+    "leyenda": "Captura del alumno: hangar y selección de combatiente.",
+    "estado": "Exitosa para el alcance descrito"
+  },
+  {
+    "id": "PF-10",
+    "nombre": "Combate por turnos y daño",
+    "inicial": "Robo Dexo 2000 contra Garra violeta; combate iniciado por el alumno.",
+    "pasos": "Jugar el sorteo y avanzar los ataques hasta el estado capturado.",
+    "esperado": "Mostrar vidas actuales, resultado del sorteo y acción del turno.",
+    "obtenido": "Robot 78/150, monstruo 40/100; Dexter Papel, monstruo Tijera; «Tu turno · Ataque 30» y botón Atacar. Acredita un combate en curso, no una partida simulada.",
+    "imagen": "image(20261127-224551).png",
+    "leyenda": "Captura del alumno: combate, vidas y turno.",
+    "estado": "Exitosa para el alcance descrito"
+  },
+  {
+    "id": "PF-11",
+    "nombre": "Victoria y recompensa de combate",
+    "inicial": "Mismo combate, 53188 monedas y dos victorias antes del resultado.",
+    "pasos": "Completar los ataques hasta derrotar a Garra violeta y comparar con la captura anterior.",
+    "esperado": "Monstruo a cero, una victoria adicional y 120 monedas de recompensa.",
+    "obtenido": "Monstruo 0/100, robot 54/150, victorias 3 y saldo 53308: 53308−53188=120. El texto confirma victoria y hasta dos placas según espacio; la cantidad efectiva de placas no se ve.",
+    "imagen": "image(20261127-224620).png",
+    "leyenda": "Captura del alumno: resultado final y recompensa verificable frente a PF-10.",
+    "estado": "Exitosa para el alcance descrito"
+  },
+  {
+    "id": "PF-12",
+    "nombre": "Pantalla de baño y suministro",
+    "inicial": "Dexter fuera de la bañera; un jabón disponible.",
+    "pasos": "Abrir Ducha y revisar indicadores, escena e instrucciones.",
+    "esperado": "Mostrar la escena de baño y requisitos de la acción.",
+    "obtenido": "Se ven higiene 99/100, jabón ×1, energía 92 y explicación del coste de 1 jabón y 3 energía. Exitosa para visualización; la animación y consumo del baño no quedan acreditados por esta foto.",
+    "imagen": "image(20261127-224703).png",
+    "leyenda": "Captura del alumno: pantalla de baño, sin afirmar que esté bañándose.",
+    "estado": "Exitosa para el alcance descrito"
+  },
+  {
+    "id": "PF-13",
+    "nombre": "Notificaciones de higiene y ánimo bajos",
+    "inicial": "Necesidades bajas; notificaciones permitidas. Evidencia aportada por el alumno con fecha visible 27 de noviembre.",
+    "pasos": "En la ejecución documentada por el alumno, abrir el panel de notificaciones después de que disminuyan las necesidades. Revisar los avisos de ProyectoJuego.",
+    "esperado": "Mostrar un aviso contextual de higiene y otro de ánimo, con una acción de cuidado sugerida.",
+    "obtenido": "Se observan «Dexter necesita un baño» y «Dexter está aburrido», con valor mostrado 25/100 e instrucciones de ducha y minijuego. La regla usa valor <25, mientras el mensaje redondea con Math.round: un valor como 24.6 puede aparecer como 25. La captura no permite conocer el decimal exacto.",
+    "estado": "Exitosa: avisos visibles en evidencia del alumno",
+    "imagen": "aviso_necesidades.png",
+    "leyenda": "Captura aportada por el alumno, 27 de noviembre; acredita dos avisos de necesidades."
+  },
+  {
+    "id": "PF-14",
+    "nombre": "Notificación de robot reconstruido",
+    "inicial": "Robo Dexo 3000 con reparación completada. Evidencia histórica aportada por el alumno, fechada 25 de noviembre.",
+    "pasos": "Tras finalizar la reconstrucción en la ejecución mostrada por el alumno, abrir el panel de notificaciones y consultar el mensaje del juego.",
+    "esperado": "Avisar que el robot está listo para volver a defender la ciudad.",
+    "obtenido": "Aparece «¡Robo Dexo 3000 está listo!» y el mensaje de que la computadora terminó de reconstruirlo. Esta es evidencia del 25/11, revisada el 27/11; no se presenta como una reparación ejecutada de nuevo hoy.",
+    "estado": "Exitosa: evidencia histórica aportada",
+    "imagen": "aviso_robot.png",
+    "leyenda": "Captura aportada por el alumno; fecha visible 25 de noviembre, 5:58."
+  }
+]

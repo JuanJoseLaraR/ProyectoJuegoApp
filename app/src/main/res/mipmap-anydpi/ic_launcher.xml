@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Une el fondo azul y la cabeza de Dexter para el icono adaptable. -->
+
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/icono_fondo_lab" />
+    <foreground android:drawable="@drawable/icono_cabeza_dexter" />
+    <monochrome android:drawable="@drawable/icono_cabeza_dexter" />
+</adaptive-icon>

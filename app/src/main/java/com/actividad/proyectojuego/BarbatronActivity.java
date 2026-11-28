@@ -1,0 +1,79 @@
+package com.actividad.proyectojuego;
+
+// Muestra las opciones de la máquina de barbas.
+import android.content.Intent;
+import android.graphics.*;
+import android.os.*;
+import android.view.View;
+import android.widget.*;
+import androidx.appcompat.app.*;
+import androidx.core.view.*;
+import androidx.core.graphics.Insets;
+/** Receta, instalación y operación del primer invento interactivo. */
+public final class BarbatronActivity extends InterfazActivity {
+ private RepositorioPartida repo;private Partida partida;private LinearLayout panel;
+ private long animacionHasta;private int anterior;private final Handler reloj=new Handler(Looper.getMainLooper());
+ private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
+ private void texto(String s,int size){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(0xFFE6F2EF);t.setPadding(0,dp(7),0,dp(7));panel.addView(t);}
+ private void boton(String s,Runnable accion){Button b=new Button(this);b.setAllCaps(false);b.setText(s);panel.addView(b);b.setOnClickListener(v->{if(animacionHasta>SystemClock.elapsedRealtime())return;accion.run();});}
+ // Prepara la pantalla o los recursos al abrirse.
+ @Override public void onCreate(Bundle b){
+  super.onCreate(b);repo=new RepositorioPartida(this,getSharedPreferences("sesion",MODE_PRIVATE).getLong("usuario",0));
+  if(!repo.existePartida()){startActivity(new Intent(this,InicioActivity.class));finish();return;}
+  if(b!=null){animacionHasta=b.getLong("hasta");anterior=b.getInt("anterior");}
+  dibujar();
+ }
+ private void dibujar(){
+  partida=repo.cargar();ScrollView pagina=new ScrollView(this);pagina.setBackgroundColor(0xFF102A39);
+  panel=new LinearLayout(this);panel.setOrientation(1);panel.setPadding(dp(18),dp(12),dp(18),dp(24));pagina.addView(panel);setContentView(pagina);
+  ViewCompat.setOnApplyWindowInsetsListener(pagina,(v,i)->{Insets a=i.getInsets(WindowInsetsCompat.Type.systemBars());v.setPadding(a.left,a.top,a.right,a.bottom);return i;});
+  texto("BARBA-A-TRON",27);texto("Estación de barbería · Robótica",15);
+  panel.addView(new Vista(),new LinearLayout.LayoutParams(-1,dp(280)));
+  texto(partida.monedas+" monedas · Energía "+Math.round(partida.personaje.necesidades.energia),15);
+  if(!partida.barbatron.construido()){
+   texto("Receta de construcción",20);
+   for(int i=0;i<3;i++){String id=Barbatron.PIEZAS[i];LinearLayout fila=new LinearLayout(this);panel.addView(fila);
+    fila.addView(new SpriteSuministros(this,id),new LinearLayout.LayoutParams(dp(60),dp(60)));
+    TextView t=new TextView(this);t.setTextColor(0xFFE6F2EF);t.setText(Tienda.articulo(id).nombre+"\n"+partida.inventario.cantidad(id)+" / "+Barbatron.CANTIDADES[i]);fila.addView(t);
+   }
+   texto("Ensamblaje: 60 monedas, 10 energía y 3 higiene. Necesitas Robótica limpia y su mesa reparada. Las piezas se consumen una sola vez.",15);
+   
+   if(!repo.cargar().proyectos.enObra(0))boton("Iniciar obra en este sitio",()->{try{repo.iniciarObra(0);dibujar();}catch(IllegalStateException e){error(e);}});
+   boton("Comprar piezas en la PC",()->{startActivity(new Intent(this,PcActivity.class).putExtra("piezas_inventos",true));finish();});
+   boton("Construir Barba-a-tron",()->confirmar("¿Ensamblar con las piezas y el coste indicados?",0,0));
+  }else if(!partida.barbatron.colocado()){
+   texto("Construido y guardado. Tiene una estación fija en Robótica; no ocupa las plataformas de otros inventos.",16);
+   boton("Instalar en Robótica · Gratis",()->operar(1,0));
+  }else{
+   texto("Aspecto actual: "+Barbatron.ESTILOS[partida.barbatron.estilo()],18);
+   texto("Toca un estilo para ver la transformación. Cada cambio cuesta 3 de energía; no gasta más piezas.",15);
+   for(int i=0;i<4;i++){final int estilo=i;boton(Barbatron.ESTILOS[i]+(i==partida.barbatron.estilo()?" · Actual":""),()->confirmar("¿Cambiar a "+Barbatron.ESTILOS[estilo]+" por 3 de energía?",3,estilo));}
+   boton("Guardar máquina",()->confirmar("¿Retirar de la estación? El aspecto de Dexter se conserva.",2,0));
+  }
+  if(partida.reconstruccion.zona()!=2)boton("Ir a Robótica",()->{try{repo.reconstruir(RepositorioPartida.Obra.VISITAR,2,0,0);dibujar();}catch(IllegalStateException e){error(e);}});
+  boton("Volver al laboratorio",()->{startActivity(new Intent(this,MainActivity.class));finish();});
+ }
+ private void confirmar(String s,int a,int e){new AlertDialog.Builder(this).setTitle("Barba-a-tron").setMessage(s).setPositiveButton("Confirmar",(d,w)->operar(a,e)).setNegativeButton("Cancelar",null).show();}
+ private void operar(int a,int e){
+  try{int antes=repo.cargar().barbatron.estilo();String m=repo.operarBarbatron(a,e);if(a==3){anterior=antes;animacionHasta=SystemClock.elapsedRealtime()+3000;}dibujar();if(a==0)ComicObra.mostrar(this,repo.cargar(),0);Toast.makeText(this,m,Toast.LENGTH_LONG).show();}
+  catch(IllegalStateException ex){error(ex);}
+ }
+ private void error(IllegalStateException e){AyudaNecesidades.mostrar(this,repo,e.getMessage(),this::dibujar);}
+ private final class Vista extends View{
+  private final SpritesInventos inventos=new SpritesInventos(BarbatronActivity.this);
+  private final SpriteRopa sprite=new SpriteRopa(BarbatronActivity.this);private final Paint pincel=new Paint();
+  Vista(){super(BarbatronActivity.this);setContentDescription("Barba-a-tron: silla, cuatro espejos ovalados, poste de barbería y cúpula automática.");}
+  // Dibuja la escena en la pantalla.
+  @Override protected void onDraw(Canvas c){
+   float escala=Math.min(getWidth()/300f,getHeight()/280f);c.save();c.translate((getWidth()-300*escala)/2,0);c.scale(escala,escala);
+   c.drawColor(0xFF214C60);long restante=partida.barbatron.hasta()-System.currentTimeMillis();float fase=restante>0?1-restante/3000f:0;
+   inventos.dibujar(c,0,new RectF(0,0,300,260),partida,System.currentTimeMillis());
+
+   pincel.setColor(0xFFA7F4D3);pincel.setTextSize(12);c.drawText(restante>0?"TRANSFORMANDO...":Barbatron.ESTILOS[partida.barbatron.estilo()],30,277,pincel);
+   c.restore();if(restante>0)postInvalidateDelayed(50);
+  }
+ }
+ @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putLong("hasta",animacionHasta);b.putInt("anterior",anterior);}
+ // Libera los recursos al cerrar esta pantalla.
+ @Override protected void onDestroy(){reloj.removeCallbacksAndMessages(null);if(repo!=null)repo.close();super.onDestroy();}
+}

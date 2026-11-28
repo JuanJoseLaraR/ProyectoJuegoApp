@@ -1,0 +1,2 @@
+<!-- Muestra la cabeza recortada de Dexter sin suavizar los píxeles. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android" android:src="@drawable/dexter_icono" android:gravity="fill" android:filter="false" android:antialias="false" />
